@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProDrafts — Simulador de Draft Competitivo de LoL com IA</title>
+  <meta name="description" content="Simulador de draft competitivo (MD1, MD3, MD5 e Fearless) de League of Legends com motor híbrido de Machine Learning e estatística sobre dados reais profissionais." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root {
+      --bg-deep: #060d17;
+      --bg-surface: #0b1626;
+      --bg-card: #0f1e33;
+      --bg-card-hover: #142640;
+      --border: rgba(200, 170, 110, 0.22);
+      --border-strong: rgba(200, 170, 110, 0.45);
+      --gold: #c8aa6e;
+      --gold-bright: #f0d79e;
+      --cyan: #0ac8b9;
+      --cyan-soft: rgba(10, 200, 185, 0.14);
+      --text-main: #eef3f9;
+      --text-muted: #9eb0c7;
+      --text-dim: #6f839e;
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(10, 200, 185, 0.11), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(200, 170, 110, 0.10), transparent 38%),
+        var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Maintenance Top Bar */
+    .maintenance-bar {
+      background: linear-gradient(90deg, rgba(10, 200, 185, 0.14), rgba(200, 170, 110, 0.14));
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--gold-bright);
+    }
+
+    .maintenance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Header / Nav */
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(6, 13, 23, 0.82);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand span.pro {
+      color: var(--gold-bright);
+    }
+
+    .brand span.drafts {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background 0.2s, border-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(200, 170, 110, 0.12);
+      border-color: var(--gold-bright);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4b678 0%, #a88749 100%);
+      color: #08111e;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(10, 200, 185, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    h1 .accent {
+      background: linear-gradient(90deg, var(--gold-bright), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .metric-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+
+    .metric-value.cyan {
+      color: var(--cyan);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-preview {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+
+    .hero-preview:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-preview-caption {
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      background: rgba(6, 13, 23, 0.65);
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 66ch;
+      font-size: 0.98rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: zoom-in;
+    }
+
+    .shot-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shot-body {
+      padding: 16px 18px;
+    }
+
+    .shot-body h3 {
+      font-size: 1rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .shot-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Architecture Diagram */
+    .arch-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      overflow-x: auto;
+    }
+
+    .arch-flow {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 820px;
+    }
+
+    .arch-node {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .arch-node.highlight {
+      border-color: rgba(10, 200, 185, 0.5);
+      background: linear-gradient(180deg, rgba(10, 200, 185, 0.08), var(--bg-card));
+    }
+
+    .arch-node.gold {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, rgba(200, 170, 110, 0.09), var(--bg-card));
+    }
+
+    .arch-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .arch-node.gold .arch-tag {
+      color: var(--gold-bright);
+    }
+
+    .arch-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .arch-detail {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* FinOps & Engineering Grid */
+    .finops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .eng-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .eng-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .eng-card h3 {
+      font-size: 1.08rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .eng-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .finops-bar {
+      margin-top: 14px;
+      background: rgba(6, 13, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .finops-bar strong {
+      color: var(--gold-bright);
+    }
+
+    .finops-bar .saving {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .author-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .author-card h3 {
+      font-size: 1.12rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .author-role {
+      font-size: 0.84rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .author-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .author-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 15, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gallery-grid,
+      .finops-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="maintenance-bar">
+    <div class="maintenance-pill">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span><strong>Pausa programada de pré-temporada</strong> — ambiente interativo retorna no <strong>início da temporada competitiva 2027</strong></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="pro">PRO</span><span class="drafts">DRAFTS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#produto">Telas Reais</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#finops">Engenharia &amp; FinOps</a>
+        <a href="#equipe">Autores</a>
+      </nav>
+      <a class="btn-outline" href="https://github.com/janainafmonteiro/prodrafts-showcase" target="_blank" rel="noopener noreferrer">
+        Ver Showcase no GitHub
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div>
+        <div class="eyebrow">Base Competitiva Oracle's Elixir · 2025–2026</div>
+        <h1>Simulador de Draft de LoL com <span class="accent">IA e Estatística Real</span></h1>
+        <p class="hero-desc">
+          Plataforma full-stack para simular séries competitivas (MD1, MD3, MD5 e modo Fearless),
+          receber recomendações de picks e bans em tempo real e analisar confrontos entre equipes profissionais.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#produto">Explorar telas reais</a>
+          <a class="btn-outline" href="#finops">Ver case de FinOps (AWS)</a>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">150+</div>
+            <div class="metric-label">Séries profissionais</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value cyan">8</div>
+            <div class="metric-label">Ligas monitoradas</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">156</div>
+            <div class="metric-label">Campeões analisados</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value cyan">~53%</div>
+            <div class="metric-label">Corte de custo (FinOps)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-preview" data-lightbox="./assets/02-draft-simulator.png">
+        <img src="./assets/02-draft-simulator.png" alt="Simulador de Draft ProDrafts em ação com T1 vs Gen.G e sugestões da IA" />
+        <div class="hero-preview-caption">
+          <span>Simulador ao vivo — T1 vs Gen.G (LCK MD5)</span>
+          <span>Clique para ampliar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="produto">
+      <div class="section-header">
+        <div class="section-kicker">Produto em Funcionamento</div>
+        <h2>Capturas reais da plataforma</h2>
+        <p class="section-sub">
+          Enquanto a infraestrutura AWS permanece em pausa programada de pré-temporada, confira abaixo telas reais da aplicação em execução com dados da temporada 2026.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="shot-card" data-lightbox="./assets/01-home.png">
+          <img src="./assets/01-home.png" alt="Página inicial do ProDrafts" loading="lazy" />
+          <div class="shot-body">
+            <h3>1. Hub Inicial &amp; Resultados Recentes</h3>
+            <p>Ticker de séries competitivas, acesso rápido ao simulador, análises por liga e suporte multilíngue (PT-BR, EN e ES).</p>
+          </div>
+        </article>
+
+        <article class="shot-card" data-lightbox="./assets/02-draft-simulator.png">
+          <img src="./assets/02-draft-simulator.png" alt="Simulador de Draft com Top 10 recomendações da IA" loading="lazy" />
+          <div class="shot-body">
+            <h3>2. Simulador de Draft com Motor Híbrido</h3>
+            <p>Recomendações Top 10 em tempo real detalhando notas de IA, histórico do time, sinergia aliada e força de counter.</p>
+          </div>
+        </article>
+
+        <article class="shot-card" data-lightbox="./assets/03-team-analysis.png">
+          <img src="./assets/03-team-analysis.png" alt="Análise de Time da T1 na LCK 2026" loading="lazy" />
+          <div class="shot-body">
+            <h3>3. Análise de Time &amp; Prioridade P1</h3>
+            <p>Divisão First Pick vs. Last Pick, campeões em destaque com taxa de escolha/vitória, pool por jogador e exportação em PDF.</p>
+          </div>
+        </article>
+
+        <article class="shot-card" data-lightbox="./assets/04-head-to-head.png">
+          <img src="./assets/04-head-to-head.png" alt="Confronto Direto T1 vs Gen.G" loading="lazy" />
+          <div class="shot-body">
+            <h3>4. Confronto Direto (Head-to-Head)</h3>
+            <p>Comparativo direto entre duas equipes: placar histórico, séries recentes, desempenho por lado do mapa e bans recorrentes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="arquitetura">
+      <div class="section-header">
+        <div class="section-kicker">Arquitetura em Nuvem</div>
+        <h2>Pipeline de produção em AWS CDK</h2>
+        <p class="section-sub">
+          Infraestrutura 100% declarada como código (IaC), separando entrega estática na borda, orquestração de sessões em Java e inferência de ML em Python.
+        </p>
+      </div>
+
+      <div class="arch-wrapper">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="arch-tag">Edge / DNS</div>
+            <div class="arch-title">Cloudflare</div>
+            <div class="arch-detail">DNS, SSL/TLS e proteção de domínio</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node">
+            <div class="arch-tag">Segurança</div>
+            <div class="arch-title">AWS WAF v2</div>
+            <div class="arch-detail">Rate limiting granular por custo de rota</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node">
+            <div class="arch-tag">CDN + Front</div>
+            <div class="arch-title">CloudFront + S3</div>
+            <div class="arch-detail">React 19 + Vite servidos na borda</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node gold">
+            <div class="arch-tag">Backend API</div>
+            <div class="arch-title">ALB → ECS Fargate</div>
+            <div class="arch-detail">Spring Boot (Java 17)<br />On-Demand · 2 GB RAM</div>
+          </div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-node highlight">
+            <div class="arch-tag">Motor ML</div>
+            <div class="arch-title">ECS Fargate Spot</div>
+            <div class="arch-detail">FastAPI + scikit-learn<br />Service Connect · 8 GB RAM</div>
+          </div>
+        </div>
+
+        <div class="stack-pills">
+          <span class="pill">React 19 + Vite</span>
+          <span class="pill">Java 17 · Spring Boot 3.5</span>
+          <span class="pill">OpenFeign</span>
+          <span class="pill">Python · FastAPI</span>
+          <span class="pill">scikit-learn · Pandas · NumPy</span>
+          <span class="pill">AWS CDK (IaC)</span>
+          <span class="pill">ECS Fargate &amp; Spot</span>
+          <span class="pill">ECS Service Connect</span>
+          <span class="pill">AWS WAF v2</span>
+          <span class="pill">CloudFront + S3</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FinOps & Engineering -->
+    <section id="finops">
+      <div class="section-header">
+        <div class="section-kicker">Destaque de Engenharia</div>
+        <h2>FinOps &amp; Decisões de Produção</h2>
+        <p class="section-sub">
+          Otimizações aplicadas na infraestrutura real para viabilizar um serviço de Machine Learning em produção sem desperdício de recursos.
+        </p>
+      </div>
+
+      <div class="finops-grid">
+        <div class="eng-card">
+          <span class="eng-badge">FinOps · Right-Sizing</span>
+          <h3>Redução de 16 GB → 8 GB no motor Python</h3>
+          <p>
+            Após profiling de memória em container (<code>docker stats</code>), identificamos que o baseline (~3,5 GB) vinha do processamento dos datasets no startup e não do modelo (~65 MB). Ajustamos o cache de modelos e reduzimos a alocação pela metade com margem segura.
+          </p>
+          <div class="finops-bar">
+            <span>Alocação Fargate: <strong>16 GB → 8 GB</strong></span>
+            <span class="saving">~53% menos custo/mês</span>
+          </div>
+        </div>
+
+        <div class="eng-card">
+          <span class="eng-badge">Compute Strategy</span>
+          <h3>Fargate Spot (ML) + On-Demand (Java)</h3>
+          <p>
+            O motor de ML é stateless e roda em <strong>Fargate Spot</strong> (~70% mais barato) com auto scaling limitado por teto de tarefas. Já o orquestrador Java permanece em <strong>On-Demand</strong> para preservar sessões ativas de draft sem risco de interrupção.
+          </p>
+        </div>
+
+        <div class="eng-card">
+          <span class="eng-badge">Rede &amp; Segurança</span>
+          <h3>VPC sem NAT Gateway + Service Connect</h3>
+          <p>
+            Eliminamos o custo fixo de NAT Gateway (~US$ 32+/mês) e de um segundo ALB interno usando <strong>ECS Service Connect</strong> com Security Groups estritos e validação por header customizado de origem entre CloudFront e ALB.
+          </p>
+        </div>
+
+        <div class="eng-card">
+          <span class="eng-badge">Resiliência</span>
+          <h3>Rate Limiting por rota no AWS WAF v2</h3>
+          <p>
+            Limites diferenciados por janela de 5 minutos: rotas mais leves têm margem ampla, enquanto criação de sessões e chamadas de inferência no motor Python possuem proteção dedicada contra abuso e bots.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="equipe">
+      <div class="section-header">
+        <div class="section-kicker">Autores</div>
+        <h2>Quem construiu o ProDrafts</h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="author-card">
+          <div>
+            <h3>Janaína Ferreira Monteiro</h3>
+            <div class="author-role">Cloud / AWS CDK · FinOps · Backend Java · Full-Stack</div>
+            <p>
+              Responsável pela arquitetura em nuvem (AWS CDK, ECS Fargate/Spot, CloudFront, WAF, S3), case de redução de custos (FinOps), API orquestradora em Java/Spring Boot, estruturação da API Python e rotas/telas no Frontend.
+            </p>
+          </div>
+          <div class="author-links">
+            <a class="btn-outline" href="https://github.com/janainafmonteiro" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-outline" href="https://www.linkedin.com/in/janaina-ferreira-monteiro-28105926b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div>
+            <h3>Lucas Reis Amado</h3>
+            <div class="author-role">Ciência de Dados · Motor de IA/Estatística · Frontend UX/UI</div>
+            <p>
+              Responsável pela modelagem do motor de sugestões e estatística (ponderação temporal de patches, meta de bans, histórico e confronto direto) e evolução visual, design system, responsividade mobile, i18n e módulo de jogadores no Frontend.
+            </p>
+          </div>
+          <div class="author-links">
+            <a class="btn-outline" href="https://github.com/lucasreis-data" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-outline" href="https://www.linkedin.com/in/lucas-reis-amado/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ProDrafts · Vitrine estática hospedada no Cloudflare Pages · Dados competitivos via Oracle's Elixir · Ambiente interativo retorna no início da temporada competitiva 2027.
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="Visualização ampliada" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('[data-lightbox]').forEach((el) => {
+      el.addEventListener('click', () => {
+        lightboxImg.src = el.getAttribute('data-lightbox');
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.click();
+      }
+    });
+  </script>
+</body>
+</html>
