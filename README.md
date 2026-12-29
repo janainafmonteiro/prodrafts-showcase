@@ -1,7 +1,7 @@
 # ProDrafts — Simulador de Draft Competitivo de LoL com IA
 
-> **Vitrine pública de arquitetura, produto e engenharia.**  
-> O código-fonte da aplicação e o motor de Machine Learning permanecem em repositório privado.  
+> **Vitrine pública de produto, inteligência de dados e arquitetura em nuvem.**  
+> O código-fonte da aplicação e o algoritmo proprietário do motor de recomendações permanecem em repositório privado.  
 > 🌐 Domínio oficial: **[prodrafts.tech](https://prodrafts.tech)** *(em pausa programada de pré-temporada — ambiente interativo retorna no início da temporada competitiva 2027)*
 
 ---
@@ -12,7 +12,7 @@ O **ProDrafts** é uma plataforma web de simulação de draft (*picks & bans*) e
 
 Com ele, analistas, treinadores e fãs conseguem:
 - **Simular séries MD1, MD3 e MD5** (incluindo modo *Fearless Draft*, bloqueando campeões já usados em jogos anteriores da série).
-- **Receber recomendações em tempo real da IA** (Top 10 picks e bans com decomposição de notas: contexto de ML, prioridade histórica, sinergia entre aliados e força de *counter*).
+- **Receber recomendações em tempo real da IA** (Top 10 picks e bans com notas decompostas: contexto de ML, prioridade histórica, sinergia entre aliados e força de *counter*).
 - **Explorar análises profundas por time** (taxa de vitória, divisão *First Pick* vs *Last Pick*, prioridade P1, pool por jogador, histórico de séries e exportação em PDF).
 - **Comparar confrontos diretos (*Head-to-Head*)** entre equipes com histórico de séries, padrões de banimento e desempenho por lado do mapa.
 - **Usar o ambiente em 3 idiomas** (PT-BR, EN e ES), com suporte a desktop e mobile.
@@ -35,9 +35,27 @@ Com ele, analistas, treinadores e fãs conseguem:
 
 ---
 
-## Arquitetura em Produção (AWS + Cloudflare)
+## Motor de IA & Ciência de Dados (Python)
 
-Toda a infraestrutura foi provisionada como código utilizando **AWS CDK (Python)**, com foco em isolamento de rede, proteção contra abuso e controle rígido de custos.
+> *Propriedade intelectual protegida: abaixo estão os pilares conceituais e decisões de modelagem do motor, sem exposição de código-fonte, fórmulas ou pesos internos.*
+
+O coração analítico do ProDrafts roda em **Python (FastAPI, Pandas, NumPy e scikit-learn)** e foi desenhado para fugir de recomendações genéricas de "caixa-preta":
+
+1. **Arquitetura Híbrida com Explicabilidade (*Explainable AI*)**
+   - Combina um classificador de contexto (`RandomForestClassifier`) com sinais estatísticos calculados em tempo real: prioridade histórica da equipe, sinergia entre campeões aliados, força de *counter* em confrontos diretos e ameaça de banimento.
+   - Os pesos se adaptam conforme a fase do draft avança e, na interface, cada sugestão do Top 10 exibe a decomposição das notas (**IA · HIST · SIN · CNT**) para dar transparência à recomendação.
+2. **Meta Vivo (Ponderação Temporal & Força de Liga)**
+   - Em esports, o meta muda a cada patch. O pipeline aplica decaimento temporal (*recency weighting*) para priorizar partidas mais recentes e pondera a competitividade das ligas monitoradas, evitando recomendações presas a patches antigos.
+3. **DNA de Rota (*Flex Picks*) & Modo *Fearless***
+   - Em vez de amarrar cada campeão a uma rota fixa, o motor calcula a distribuição histórica real de cada campeão por posição (*DNA de rota*) para inferir quais rotas seguem abertas e lidar com *flex picks*, além de controlar o bloqueio acumulado em séries *Fearless* (MD3/MD5).
+4. **Inferência Stateless & Cache em Memória**
+   - Os modelos pré-treinados e datasets competitivos são carregados no *startup* com cache em memória, atendendo tanto à inferência do simulador quanto às consultas analíticas (histórico de séries, confrontos diretos, prioridades P1 e scout de campeões) com baixa latência.
+
+---
+
+## Arquitetura em Nuvem & FinOps (AWS + Backend Java)
+
+Toda a infraestrutura foi provisionada como código utilizando **AWS CDK (Python)**, integrando entrega estática na borda, orquestração de sessões em **Java 17 / Spring Boot** e o motor de ML em containers **ECS Fargate**.
 
 ```mermaid
 flowchart LR
@@ -53,6 +71,13 @@ flowchart LR
     S3Art["Amazon S3\n(Modelos & Datasets)"] -.->|"Bootstrap no startup"| Python
 ```
 
+### Principais Decisões de Engenharia & FinOps
+
+- **Right-Sizing no motor Python (16 GB → 8 GB, ~53% de redução de custo):** via profiling de memória em container (`docker stats`), identificamos que o baseline (~3,5 GB) vinha do carregamento das tabelas competitivas no startup e não do modelo (~65 MB). Otimizamos o cache e cortamos a alocação pela metade mantendo folga segura.
+- **Fargate Spot (Python) vs. On-Demand (Java):** o motor Python (stateless) roda em **Fargate Spot** (~70% mais barato) com *Auto Scaling* limitado por teto de tarefas; o backend Java permanece em **On-Demand** para não derrubar sessões ativas de draft.
+- **VPC sem NAT Gateway + ECS Service Connect:** economia de ~US$ 32+/mês em custos fixos de rede, mantendo isolamento estrito por Security Groups e validação por header customizado de origem entre CloudFront e ALB.
+- **Proteção de borda (AWS WAF v2):** regras de *rate limiting* diferenciadas por custo computacional de rota, documentação Swagger desabilitada em produção e retenção curta de logs (7 dias).
+
 ### Stack Tecnológica
 
 | Camada | Tecnologias |
@@ -64,39 +89,12 @@ flowchart LR
 
 ---
 
-## Decisões de Engenharia & Case de FinOps
-
-Colocar um motor de Machine Learning + processamento de datasets competitivos em produção com orçamento enxuto exigiu decisões práticas de arquitetura e FinOps:
-
-1. **Redução de ~53% no custo mensal do motor ML (16 GB → 8 GB RAM)**
-   - Através de profiling real de memória em container (`docker stats`), identificamos que o baseline de consumo (~3,5 GB) era dominado pelo carregamento das tabelas competitivas e não pelo tamanho do modelo em si (~65 MB).
-   - Otimizando o carregamento dos modelos em cache (`GERAL`) e ajustando o *right-sizing* da task Fargate de **16 GB para 8 GB**, cortamos o custo de computação pela metade mantendo folga segura para picos de tráfego.
-2. **Fargate Spot no Python vs. On-Demand no Java**
-   - O motor Python (stateless) roda em **Fargate Spot** (~70% mais barato que On-Demand) com *Auto Scaling* baseado em CPU e teto máximo configurado para evitar explosão de fatura em picos ou ataques.
-   - O backend Java (que mantém sessões de draft ativas) roda em **Fargate On-Demand**, evitando quedas abruptas de sessão por interrupção Spot.
-3. **VPC sem NAT Gateway (~US$ 32+/mês economizados)**
-   - Em vez de pagar custos fixos de NAT Gateway, os containers operam em subnets públicas com **Security Groups restritivos**: o motor Python aceita tráfego **apenas** do Security Group do Java na porta interna (via **ECS Service Connect**, eliminando também um segundo Load Balancer), e o ALB rejeita qualquer requisição que não venha do CloudFront com o header customizado de origem.
-4. **Proteção de borda com AWS WAF v2**
-   - Regras de *rate limiting* diferenciadas por custo computacional de rota (limites mais rígidos em criação de sessão e endpoints que acionam inferência de ML).
-   - Documentação Swagger/OpenAPI desabilitada em produção e retenção curta de logs no CloudWatch (7 dias) para evitar custo oculto de armazenamento.
-
----
-
-## Como o Motor de Recomendações Funciona (Visão Conceitual)
-
-As sugestões de *picks* e *bans* combinam dois pilares complementares cujos pesos se adaptam conforme a fase do draft avança:
-
-- **Modelo de Machine Learning (Contexto):** um `RandomForestClassifier` treinado sobre partidas profissionais ponderadas por força da liga e recência do patch, estimando a probabilidade de escolha dado o contexto da composição atual e do adversário.
-- **Motor Estatístico em Tempo Real:** calcula prioridade histórica da equipe, sinergia entre campeões aliados, taxa de vitória em confrontos diretos (*counters*), respostas típicas ao draft rival, ameaça de banimento e distribuição histórica por rota (*DNA de rota* / *flex picks*).
-
----
-
 ## Quem Construiu
 
 Projeto desenvolvido em parceria por:
 
 - **Janaína Ferreira Monteiro** — [GitHub](https://github.com/janainafmonteiro) · [LinkedIn](https://www.linkedin.com/in/janaina-ferreira-monteiro-28105926b/)  
-  *Arquitetura Cloud & FinOps (AWS CDK, ECS Fargate, CloudFront, WAF, S3), Backend orquestrador em Java/Spring Boot, integração de APIs, estruturação do motor FastAPI e desenvolvimento de telas e rotas no Frontend.*
+  *Arquitetura Cloud & FinOps (AWS CDK, ECS Fargate/Spot, CloudFront, WAF, S3), Backend orquestrador em Java/Spring Boot, integração de APIs, estruturação do serviço FastAPI e desenvolvimento de telas e rotas no Frontend.*
 
 - **Lucas Reis Amado** — [GitHub](https://github.com/lucasreis-data) · [LinkedIn](https://www.linkedin.com/in/lucas-reis-amado/)  
-  *Ciência de Dados e modelagem do motor de IA/estatística (ponderação temporal de patches, meta de bans, filtros por liga/temporada, dados de histórico e confronto direto) e evolução de UI/UX, design system, responsividade mobile, busca fuzzy, internacionalização e módulo de jogadores no Frontend.*
+  *Ciência de Dados e modelagem do motor de IA/estatística em Python (ponderação temporal de patches, meta de bans, filtros por liga/temporada, dados de histórico e confronto direto) e evolução de UI/UX, design system, responsividade mobile, busca fuzzy, internacionalização e módulo de jogadores no Frontend.*

@@ -352,8 +352,25 @@
 
     .section-sub {
       color: var(--mut);
-      max-width: 68ch;
+      max-width: 72ch;
       font-size: 0.95rem;
+    }
+
+    .ip-note {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--dim);
+      background: rgba(10, 20, 40, 0.75);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .ip-note strong {
+      color: var(--gold);
     }
 
     /* Base Hextech Card */
@@ -417,10 +434,105 @@
       color: var(--mut);
     }
 
+    /* Cards Grid (2x2) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .eng-card {
+      padding: 22px;
+    }
+
+    .eng-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(200, 170, 110, 0.1);
+      border: 1px solid rgba(200, 170, 110, 0.3);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .eng-badge.blue {
+      color: var(--ally);
+      background: rgba(77, 163, 255, 0.1);
+      border-color: rgba(77, 163, 255, 0.32);
+    }
+
+    .eng-card h3 {
+      font-size: 1.04rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .eng-card p {
+      font-size: 0.9rem;
+      color: var(--mut);
+    }
+
+    .eng-card code {
+      color: var(--gold);
+      background: rgba(1, 10, 19, 0.8);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .score-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .score-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      background: rgba(1, 10, 19, 0.85);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .score-tag span {
+      color: var(--gold);
+    }
+
+    .finops-bar {
+      margin-top: 14px;
+      background: rgba(1, 10, 19, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .finops-bar strong {
+      color: var(--cream);
+    }
+
+    .finops-bar .saving {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     /* Architecture Diagram */
     .arch-wrapper {
-      padding: 26px 22px;
+      padding: 24px 22px;
       overflow-x: auto;
+      margin-bottom: 20px;
     }
 
     .arch-flow {
@@ -436,7 +548,7 @@
       background: rgba(1, 10, 19, 0.82);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 16px 14px;
+      padding: 15px 13px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -493,7 +605,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .pill {
@@ -503,72 +615,6 @@
       font-size: 0.78rem;
       padding: 5px 11px;
       border-radius: 4px;
-    }
-
-    /* FinOps & Engineering Grid */
-    .finops-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .eng-card {
-      padding: 22px;
-    }
-
-    .eng-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(200, 170, 110, 0.1);
-      border: 1px solid rgba(200, 170, 110, 0.3);
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .eng-card h3 {
-      font-size: 1.04rem;
-      color: var(--cream);
-      margin-bottom: 8px;
-    }
-
-    .eng-card p {
-      font-size: 0.9rem;
-      color: var(--mut);
-    }
-
-    .eng-card code {
-      color: var(--gold);
-      background: rgba(1, 10, 19, 0.8);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.85em;
-    }
-
-    .finops-bar {
-      margin-top: 14px;
-      background: rgba(1, 10, 19, 0.82);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .finops-bar strong {
-      color: var(--cream);
-    }
-
-    .finops-bar .saving {
-      color: var(--gold);
-      font-weight: 700;
     }
 
     /* Team */
@@ -655,7 +701,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .gallery-grid,
-      .finops-grid,
+      .cards-grid,
       .team-grid {
         grid-template-columns: 1fr;
       }
@@ -680,8 +726,8 @@
       </a>
       <nav class="nav-links">
         <a href="#produto">Telas Reais</a>
-        <a href="#arquitetura">Arquitetura</a>
-        <a href="#finops">Engenharia &amp; FinOps</a>
+        <a href="#motor-ia">Motor IA (Python)</a>
+        <a href="#cloud">Cloud &amp; FinOps</a>
         <a href="#equipe">Autores</a>
       </nav>
       <a class="btn-outline" href="https://github.com/janainafmonteiro/prodrafts-showcase" target="_blank" rel="noopener noreferrer">
@@ -702,7 +748,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#produto">Explorar telas reais</a>
-          <a class="btn-outline" href="#finops">Ver case de FinOps (AWS)</a>
+          <a class="btn-outline" href="#motor-ia">Como o motor funciona</a>
         </div>
         <div class="metrics-grid">
           <div class="metric-card">
@@ -778,13 +824,67 @@
       </div>
     </section>
 
-    <!-- Architecture -->
-    <section id="arquitetura">
+    <!-- Python / Data Science & ML Engine -->
+    <section id="motor-ia">
       <div class="section-header">
-        <div class="section-kicker">Arquitetura em Nuvem</div>
-        <h2>Pipeline de produção em AWS CDK</h2>
+        <div class="section-kicker">Ciência de Dados &amp; Machine Learning (Python)</div>
+        <h2>Motor Híbrido de Recomendações</h2>
         <p class="section-sub">
-          Infraestrutura 100% declarada como código (IaC), separando entrega estática na borda, orquestração de sessões em Java e inferência de ML em Python.
+          Desenvolvido em Python (FastAPI, Pandas, NumPy e scikit-learn), o motor combina aprendizado de máquina por contexto com análise estatística em tempo real sobre partidas profissionais.
+        </p>
+        <div class="ip-note">
+          <strong>Propriedade intelectual protegida:</strong> visão conceitual do motor, sem exposição de código-fonte, fórmulas ou pesos internos.
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="hex-card eng-card">
+          <span class="eng-badge blue">Explainable AI · Score Híbrido</span>
+          <h3>ML + Estatística com transparência na UI</h3>
+          <p>
+            Em vez de uma caixa-preta, um <code>RandomForestClassifier</code> treinado no contexto do draft é combinado com prioridade histórica do time, sinergia entre aliados, força de <em>counter</em> e ameaça de ban — com pesos que se adaptam a cada fase do draft.
+          </p>
+          <div class="score-tags">
+            <span class="score-tag"><span>IA</span> Contexto ML</span>
+            <span class="score-tag"><span>HIST</span> Prioridade</span>
+            <span class="score-tag"><span>SIN</span> Sinergia</span>
+            <span class="score-tag"><span>CNT</span> Counter</span>
+          </div>
+        </div>
+
+        <div class="hex-card eng-card">
+          <span class="eng-badge blue">Temporalidade · Meta Vivo</span>
+          <h3>Ponderação por recência de patch e liga</h3>
+          <p>
+            Em esports, o meta muda rapidamente entre patches. O pipeline aplica decaimento temporal (<em>recency weighting</em>) para dar maior relevância a jogos recentes e pondera a competitividade das ligas monitoradas.
+          </p>
+        </div>
+
+        <div class="hex-card eng-card">
+          <span class="eng-badge blue">Domínio Competitivo</span>
+          <h3>DNA de Rota (Flex Picks) &amp; Modo Fearless</h3>
+          <p>
+            Calcula a distribuição histórica real de cada campeão por posição (<em>DNA de rota</em>) para deduzir rotas em aberto e lidar com <em>flex picks</em>, além de controlar bloqueios acumulados em séries MD3/MD5 no formato <strong>Fearless Draft</strong>.
+          </p>
+        </div>
+
+        <div class="hex-card eng-card">
+          <span class="eng-badge blue">Performance · FastAPI</span>
+          <h3>Inferência stateless &amp; cache em memória</h3>
+          <p>
+            Modelos pré-treinados e tabelas competitivas são carregados no <em>startup</em> em cache de memória, respondendo com baixa latência tanto às sugestões do simulador quanto às análises de times, confrontos diretos e scout de campeões.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloud Architecture & FinOps (Unified) -->
+    <section id="cloud">
+      <div class="section-header">
+        <div class="section-kicker">Arquitetura em Nuvem &amp; FinOps (AWS + Java)</div>
+        <h2>Infraestrutura como Código e Eficiência de Custo</h2>
+        <p class="section-sub">
+          Provisionada em <strong>AWS CDK</strong>, separando entrega estática na borda, orquestração de sessões em Java/Spring Boot e inferência em containers ECS Fargate com controle rígido de custos.
         </p>
       </div>
 
@@ -834,24 +934,13 @@
           <span class="pill">CloudFront + S3</span>
         </div>
       </div>
-    </section>
 
-    <!-- FinOps & Engineering -->
-    <section id="finops">
-      <div class="section-header">
-        <div class="section-kicker">Destaque de Engenharia</div>
-        <h2>FinOps &amp; Decisões de Produção</h2>
-        <p class="section-sub">
-          Otimizações aplicadas na infraestrutura real para viabilizar um serviço de Machine Learning em produção sem desperdício de recursos.
-        </p>
-      </div>
-
-      <div class="finops-grid">
+      <div class="cards-grid">
         <div class="hex-card eng-card">
           <span class="eng-badge">FinOps · Right-Sizing</span>
           <h3>Redução de 16 GB → 8 GB no motor Python</h3>
           <p>
-            Após profiling de memória em container (<code>docker stats</code>), identificamos que o baseline (~3,5 GB) vinha do processamento dos datasets no startup e não do modelo (~65 MB). Ajustamos o cache de modelos e reduzimos a alocação pela metade com margem segura.
+            Via profiling real em container (<code>docker stats</code>), identificamos que o baseline (~3,5 GB) vinha do carregamento das tabelas no startup e não do modelo (~65 MB). Ajustamos o cache e cortamos a alocação pela metade com folga segura.
           </p>
           <div class="finops-bar">
             <span>Alocação Fargate: <strong>16 GB → 8 GB</strong></span>
@@ -863,7 +952,7 @@
           <span class="eng-badge">Compute Strategy</span>
           <h3>Fargate Spot (ML) + On-Demand (Java)</h3>
           <p>
-            O motor de ML é stateless e roda em <strong>Fargate Spot</strong> (~70% mais barato) com auto scaling limitado por teto de tarefas. Já o orquestrador Java permanece em <strong>On-Demand</strong> para preservar sessões ativas de draft sem risco de interrupção.
+            O motor Python (stateless) roda em <strong>Fargate Spot</strong> (~70% mais barato) com auto scaling limitado por teto de tarefas; o backend Java fica em <strong>On-Demand</strong> para preservar sessões ativas de draft sem quedas.
           </p>
         </div>
 
@@ -871,15 +960,15 @@
           <span class="eng-badge">Rede &amp; Segurança</span>
           <h3>VPC sem NAT Gateway + Service Connect</h3>
           <p>
-            Eliminamos o custo fixo de NAT Gateway (~US$ 32+/mês) e de um segundo ALB interno usando <strong>ECS Service Connect</strong> com Security Groups estritos e validação por header customizado de origem entre CloudFront e ALB.
+            Eliminamos o custo fixo de NAT Gateway (~US$ 32+/mês) e de um segundo ALB interno usando <strong>ECS Service Connect</strong>, Security Groups restritivos e validação por header customizado de origem entre CloudFront e ALB.
           </p>
         </div>
 
         <div class="hex-card eng-card">
-          <span class="eng-badge">Resiliência</span>
+          <span class="eng-badge">Borda &amp; Resiliência</span>
           <h3>Rate Limiting por rota no AWS WAF v2</h3>
           <p>
-            Limites diferenciados por janela de 5 minutos: rotas mais leves têm margem ampla, enquanto criação de sessões e chamadas de inferência no motor Python possuem proteção dedicada contra abuso e bots.
+            Limites diferenciados por custo computacional de rota (proteção mais rígida em criação de sessões e chamadas de inferência), Swagger desabilitado em produção e retenção curta de logs no CloudWatch.
           </p>
         </div>
       </div>
@@ -898,7 +987,7 @@
             <h3>Janaína Ferreira Monteiro</h3>
             <div class="author-role">Cloud / AWS CDK · FinOps · Backend Java · Full-Stack</div>
             <p>
-              Responsável pela arquitetura em nuvem (AWS CDK, ECS Fargate/Spot, CloudFront, WAF, S3), case de redução de custos (FinOps), API orquestradora em Java/Spring Boot, estruturação da API Python e rotas/telas no Frontend.
+              Responsável pela arquitetura em nuvem (AWS CDK, ECS Fargate/Spot, CloudFront, WAF, S3), case de redução de custos (FinOps), API orquestradora em Java/Spring Boot, estruturação do serviço FastAPI e rotas/telas no Frontend.
             </p>
           </div>
           <div class="author-links">
@@ -912,7 +1001,7 @@
             <h3>Lucas Reis Amado</h3>
             <div class="author-role">Ciência de Dados · Motor de IA/Estatística · Frontend UX/UI</div>
             <p>
-              Responsável pela modelagem do motor de sugestões e estatística (ponderação temporal de patches, meta de bans, histórico e confronto direto) e evolução visual, design system, responsividade mobile, i18n e módulo de jogadores no Frontend.
+              Responsável pela modelagem do motor de sugestões e estatística em Python (ponderação temporal de patches, meta de bans, histórico e confronto direto) e evolução visual, design system, responsividade mobile, i18n e módulo de jogadores no Frontend.
             </p>
           </div>
           <div class="author-links">
