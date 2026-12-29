@@ -6,23 +6,27 @@
   <title>ProDrafts — Simulador de Draft Competitivo de LoL com IA</title>
   <meta name="description" content="Simulador de draft competitivo (MD1, MD3, MD5 e Fearless) de League of Legends com motor híbrido de Machine Learning e estatística sobre dados reais profissionais." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #060d17;
-      --bg-surface: #0b1626;
-      --bg-card: #0f1e33;
-      --bg-card-hover: #142640;
-      --border: rgba(200, 170, 110, 0.22);
-      --border-strong: rgba(200, 170, 110, 0.45);
+      --bg: #010a13;
+      --card: #0a1428;
+      --line: #25304a;
+      --line-2: #1d2c4a;
       --gold: #c8aa6e;
-      --gold-bright: #f0d79e;
-      --cyan: #0ac8b9;
-      --cyan-soft: rgba(10, 200, 185, 0.14);
-      --text-main: #eef3f9;
-      --text-muted: #9eb0c7;
-      --text-dim: #6f839e;
-      --radius: 12px;
-      --max-w: 1120px;
+      --gold2: #c89b3c;
+      --gd: #785a28;
+      --cream: #f0e6d2;
+      --mut: #b4bdcc;
+      --dim: #7c89a0;
+      --ally: #4da3ff;
+      --teal: #0ac8b9;
+      --font-head: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius: 10px;
+      --max-w: 1140px;
     }
 
     * {
@@ -36,12 +40,12 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: var(--font-body);
       background:
-        radial-gradient(circle at 18% 0%, rgba(10, 200, 185, 0.11), transparent 42%),
-        radial-gradient(circle at 82% 8%, rgba(200, 170, 110, 0.10), transparent 38%),
-        var(--bg-deep);
-      color: var(--text-main);
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(200, 170, 110, 0.08), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(77, 163, 255, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--cream);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -51,38 +55,42 @@
       text-decoration: none;
     }
 
-    /* Maintenance Top Bar */
+    /* Top Pausa Bar */
     .maintenance-bar {
-      background: linear-gradient(90deg, rgba(10, 200, 185, 0.14), rgba(200, 170, 110, 0.14));
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(10, 20, 40, 0.96), rgba(30, 24, 14, 0.92), rgba(10, 20, 40, 0.96));
+      border-bottom: 1px solid var(--gd);
+      padding: 9px 16px;
       text-align: center;
-      font-size: 0.875rem;
-      color: var(--gold-bright);
+      font-size: 0.85rem;
+      color: var(--cream);
     }
 
     .maintenance-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
+    .maintenance-pill strong {
+      color: var(--gold);
+    }
+
     .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(200, 170, 110, 0.75);
       display: inline-block;
       flex-shrink: 0;
     }
 
     /* Header / Nav */
     header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(6, 13, 23, 0.82);
+      border-bottom: 1px solid var(--gd);
+      background: linear-gradient(180deg, rgba(10, 20, 40, 0.97), rgba(1, 10, 19, 0.98));
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -92,7 +100,7 @@
     .nav-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -100,42 +108,48 @@
     }
 
     .brand {
+      font-family: var(--font-head);
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.18em;
       font-size: 1.15rem;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 10px;
     }
 
     .brand span.pro {
-      color: var(--gold-bright);
+      color: var(--gold);
     }
 
     .brand span.drafts {
-      color: var(--cyan);
+      color: var(--teal);
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      gap: 24px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mut);
     }
 
     .nav-links a:hover {
-      color: var(--gold-bright);
+      color: var(--cream);
     }
 
     .btn-outline {
-      border: 1px solid var(--border-strong);
-      color: var(--gold-bright);
+      border: 1px solid var(--gd);
+      background: rgba(10, 20, 40, 0.85);
+      color: var(--gold);
       padding: 8px 16px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-weight: 600;
-      font-size: 0.875rem;
-      transition: background 0.2s, border-color 0.2s;
+      font-size: 0.85rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -143,16 +157,20 @@
 
     .btn-outline:hover {
       background: rgba(200, 170, 110, 0.12);
-      border-color: var(--gold-bright);
+      border-color: var(--gold);
+      color: var(--cream);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #d4b678 0%, #a88749 100%);
-      color: #08111e;
-      padding: 12px 22px;
-      border-radius: 8px;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--gold) 45%, var(--gd) 100%);
+      color: var(--bg);
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-family: var(--font-head);
       font-weight: 700;
-      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -160,7 +178,7 @@
     }
 
     .btn-primary:hover {
-      filter: brightness(1.08);
+      filter: brightness(1.12);
       transform: translateY(-1px);
     }
 
@@ -173,9 +191,9 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 58px 0 46px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 36px;
       align-items: center;
     }
@@ -184,36 +202,36 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--cyan);
-      background: var(--cyan-soft);
-      border: 1px solid rgba(10, 200, 185, 0.3);
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: rgba(10, 20, 40, 0.9);
+      border: 1px solid var(--gd);
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: 4px;
       margin-bottom: 18px;
       font-weight: 600;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.14;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       margin-bottom: 18px;
-      color: #fff;
+      color: var(--cream);
+      text-shadow: 0 0 22px rgba(200, 170, 110, 0.2);
     }
 
     h1 .accent {
-      background: linear-gradient(90deg, var(--gold-bright), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--gold);
     }
 
     .hero-desc {
-      color: var(--text-muted);
-      font-size: 1.05rem;
+      color: var(--mut);
+      font-size: 1rem;
       margin-bottom: 26px;
       max-width: 56ch;
     }
@@ -222,51 +240,54 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .metric-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(10, 20, 40, 0.92), rgba(1, 10, 19, 0.94));
+      border: 1px solid var(--line);
+      border-top: 1px solid var(--gd);
+      border-radius: 8px;
+      padding: 14px 14px;
     }
 
     .metric-value {
+      font-family: var(--font-head);
       font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--gold-bright);
+      font-weight: 700;
+      color: var(--gold);
       line-height: 1.2;
     }
 
-    .metric-value.cyan {
-      color: var(--cyan);
+    .metric-value.blue {
+      color: var(--ally);
     }
 
     .metric-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      color: var(--mut);
       margin-top: 4px;
     }
 
     .hero-preview {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--gd);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       cursor: zoom-in;
-      transition: transform 0.2s;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
     .hero-preview:hover {
       transform: translateY(-2px);
+      border-color: var(--gold);
     }
 
     .hero-preview img {
@@ -278,26 +299,27 @@
     .hero-preview-caption {
       padding: 10px 14px;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--mut);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid var(--border);
-      background: rgba(6, 13, 23, 0.65);
+      border-top: 1px solid var(--line);
+      background: rgba(1, 10, 19, 0.85);
     }
 
     /* Sections */
     section {
-      padding: 48px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 46px 0;
     }
 
     .section-header {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
+      padding-bottom: 12px;
+      background: linear-gradient(90deg, var(--gd), transparent 70%) bottom / 100% 1px no-repeat;
     }
 
     .section-kicker {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--gold);
@@ -306,16 +328,52 @@
     }
 
     h2 {
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
-      font-weight: 800;
-      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-head);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--cream);
       margin-bottom: 8px;
+      text-shadow: 0 0 14px rgba(200, 170, 110, 0.22);
+    }
+
+    h2::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      border: 1px solid var(--gold);
+      background: rgba(200, 170, 110, 0.25);
+      flex-shrink: 0;
     }
 
     .section-sub {
-      color: var(--text-muted);
-      max-width: 66ch;
-      font-size: 0.98rem;
+      color: var(--mut);
+      max-width: 68ch;
+      font-size: 0.95rem;
+    }
+
+    /* Base Hextech Card */
+    .hex-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(10, 20, 40, 0.92), rgba(1, 10, 19, 0.94));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .hex-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.6;
+      pointer-events: none;
     }
 
     /* Gallery */
@@ -326,16 +384,13 @@
     }
 
     .shot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       overflow: hidden;
       transition: border-color 0.2s, transform 0.2s;
       cursor: zoom-in;
     }
 
     .shot-card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--gd);
       transform: translateY(-2px);
     }
 
@@ -343,7 +398,7 @@
       width: 100%;
       height: auto;
       display: block;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
     .shot-body {
@@ -351,22 +406,20 @@
     }
 
     .shot-body h3 {
-      font-size: 1rem;
-      color: var(--gold-bright);
+      font-family: var(--font-head);
+      font-size: 0.98rem;
+      color: var(--gold);
       margin-bottom: 6px;
     }
 
     .shot-body p {
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--mut);
     }
 
     /* Architecture Diagram */
     .arch-wrapper {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 22px;
+      padding: 26px 22px;
       overflow-x: auto;
     }
 
@@ -380,50 +433,49 @@
 
     .arch-node {
       flex: 1;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: rgba(1, 10, 19, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       text-align: center;
-      position: relative;
-    }
-
-    .arch-node.highlight {
-      border-color: rgba(10, 200, 185, 0.5);
-      background: linear-gradient(180deg, rgba(10, 200, 185, 0.08), var(--bg-card));
     }
 
     .arch-node.gold {
-      border-color: var(--border-strong);
-      background: linear-gradient(180deg, rgba(200, 170, 110, 0.09), var(--bg-card));
+      border-color: var(--gd);
+      background: linear-gradient(180deg, rgba(200, 170, 110, 0.08), rgba(1, 10, 19, 0.9));
+    }
+
+    .arch-node.blue {
+      border-color: rgba(77, 163, 255, 0.45);
+      background: linear-gradient(180deg, rgba(77, 163, 255, 0.08), rgba(1, 10, 19, 0.9));
     }
 
     .arch-tag {
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--cyan);
+      color: var(--gold);
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .arch-node.gold .arch-tag {
-      color: var(--gold-bright);
+    .arch-node.blue .arch-tag {
+      color: var(--ally);
     }
 
     .arch-title {
       font-size: 0.92rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--cream);
       margin-bottom: 4px;
     }
 
     .arch-detail {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--mut);
       line-height: 1.4;
     }
 
@@ -432,7 +484,7 @@
       align-items: center;
       justify-content: center;
       color: var(--gold);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -445,12 +497,12 @@
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      font-size: 0.8rem;
+      background: rgba(1, 10, 19, 0.75);
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-size: 0.78rem;
       padding: 5px 11px;
-      border-radius: 999px;
+      border-radius: 4px;
     }
 
     /* FinOps & Engineering Grid */
@@ -461,41 +513,47 @@
     }
 
     .eng-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 22px;
     }
 
     .eng-badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: var(--cyan-soft);
+      color: var(--gold);
+      background: rgba(200, 170, 110, 0.1);
+      border: 1px solid rgba(200, 170, 110, 0.3);
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 4px;
       margin-bottom: 12px;
     }
 
     .eng-card h3 {
-      font-size: 1.08rem;
-      color: #fff;
+      font-size: 1.04rem;
+      color: var(--cream);
       margin-bottom: 8px;
     }
 
     .eng-card p {
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--mut);
+    }
+
+    .eng-card code {
+      color: var(--gold);
+      background: rgba(1, 10, 19, 0.8);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
     }
 
     .finops-bar {
       margin-top: 14px;
-      background: rgba(6, 13, 23, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 8px;
+      background: rgba(1, 10, 19, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 6px;
       padding: 12px 14px;
       font-size: 0.84rem;
       display: flex;
@@ -505,12 +563,12 @@
     }
 
     .finops-bar strong {
-      color: var(--gold-bright);
+      color: var(--cream);
     }
 
     .finops-bar .saving {
-      color: var(--cyan);
-      font-weight: 800;
+      color: var(--gold);
+      font-weight: 700;
     }
 
     /* Team */
@@ -521,9 +579,6 @@
     }
 
     .author-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 22px;
       display: flex;
       flex-direction: column;
@@ -532,21 +587,22 @@
     }
 
     .author-card h3 {
-      font-size: 1.12rem;
-      color: var(--gold-bright);
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      color: var(--gold);
       margin-bottom: 6px;
     }
 
     .author-role {
-      font-size: 0.84rem;
-      color: var(--cyan);
+      font-size: 0.82rem;
+      color: var(--ally);
       font-weight: 600;
       margin-bottom: 10px;
     }
 
     .author-card p {
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--mut);
     }
 
     .author-links {
@@ -557,18 +613,19 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 28px 24px;
+      border-top: 1px solid var(--line-2);
+      background: rgba(1, 10, 19, 0.96);
+      padding: 26px 24px;
       text-align: center;
-      color: var(--text-dim);
-      font-size: 0.84rem;
+      color: var(--dim);
+      font-size: 0.83rem;
     }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(3, 8, 15, 0.92);
+      background: rgba(1, 6, 12, 0.94);
       display: none;
       align-items: center;
       justify-content: center;
@@ -584,15 +641,15 @@
     .lightbox img {
       max-width: 95vw;
       max-height: 90vh;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.8);
+      border-radius: 8px;
+      border: 1px solid var(--gd);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.85);
     }
 
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 40px;
+        padding-top: 38px;
       }
       .metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -635,7 +692,7 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero" style="border-top: none;">
+    <section class="hero">
       <div>
         <div class="eyebrow">Base Competitiva Oracle's Elixir · 2025–2026</div>
         <h1>Simulador de Draft de LoL com <span class="accent">IA e Estatística Real</span></h1>
@@ -653,7 +710,7 @@
             <div class="metric-label">Séries profissionais</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value cyan">8</div>
+            <div class="metric-value blue">8</div>
             <div class="metric-label">Ligas monitoradas</div>
           </div>
           <div class="metric-card">
@@ -661,7 +718,7 @@
             <div class="metric-label">Campeões analisados</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value cyan">~53%</div>
+            <div class="metric-value blue">~53%</div>
             <div class="metric-label">Corte de custo (FinOps)</div>
           </div>
         </div>
@@ -687,7 +744,7 @@
       </div>
 
       <div class="gallery-grid">
-        <article class="shot-card" data-lightbox="./assets/01-home.png">
+        <article class="hex-card shot-card" data-lightbox="./assets/01-home.png">
           <img src="./assets/01-home.png" alt="Página inicial do ProDrafts" loading="lazy" />
           <div class="shot-body">
             <h3>1. Hub Inicial &amp; Resultados Recentes</h3>
@@ -695,7 +752,7 @@
           </div>
         </article>
 
-        <article class="shot-card" data-lightbox="./assets/02-draft-simulator.png">
+        <article class="hex-card shot-card" data-lightbox="./assets/02-draft-simulator.png">
           <img src="./assets/02-draft-simulator.png" alt="Simulador de Draft com Top 10 recomendações da IA" loading="lazy" />
           <div class="shot-body">
             <h3>2. Simulador de Draft com Motor Híbrido</h3>
@@ -703,7 +760,7 @@
           </div>
         </article>
 
-        <article class="shot-card" data-lightbox="./assets/03-team-analysis.png">
+        <article class="hex-card shot-card" data-lightbox="./assets/03-team-analysis.png">
           <img src="./assets/03-team-analysis.png" alt="Análise de Time da T1 na LCK 2026" loading="lazy" />
           <div class="shot-body">
             <h3>3. Análise de Time &amp; Prioridade P1</h3>
@@ -711,7 +768,7 @@
           </div>
         </article>
 
-        <article class="shot-card" data-lightbox="./assets/04-head-to-head.png">
+        <article class="hex-card shot-card" data-lightbox="./assets/04-head-to-head.png">
           <img src="./assets/04-head-to-head.png" alt="Confronto Direto T1 vs Gen.G" loading="lazy" />
           <div class="shot-body">
             <h3>4. Confronto Direto (Head-to-Head)</h3>
@@ -731,7 +788,7 @@
         </p>
       </div>
 
-      <div class="arch-wrapper">
+      <div class="hex-card arch-wrapper">
         <div class="arch-flow">
           <div class="arch-node">
             <div class="arch-tag">Edge / DNS</div>
@@ -757,7 +814,7 @@
             <div class="arch-detail">Spring Boot (Java 17)<br />On-Demand · 2 GB RAM</div>
           </div>
           <div class="arch-arrow">→</div>
-          <div class="arch-node highlight">
+          <div class="arch-node blue">
             <div class="arch-tag">Motor ML</div>
             <div class="arch-title">ECS Fargate Spot</div>
             <div class="arch-detail">FastAPI + scikit-learn<br />Service Connect · 8 GB RAM</div>
@@ -790,7 +847,7 @@
       </div>
 
       <div class="finops-grid">
-        <div class="eng-card">
+        <div class="hex-card eng-card">
           <span class="eng-badge">FinOps · Right-Sizing</span>
           <h3>Redução de 16 GB → 8 GB no motor Python</h3>
           <p>
@@ -802,7 +859,7 @@
           </div>
         </div>
 
-        <div class="eng-card">
+        <div class="hex-card eng-card">
           <span class="eng-badge">Compute Strategy</span>
           <h3>Fargate Spot (ML) + On-Demand (Java)</h3>
           <p>
@@ -810,7 +867,7 @@
           </p>
         </div>
 
-        <div class="eng-card">
+        <div class="hex-card eng-card">
           <span class="eng-badge">Rede &amp; Segurança</span>
           <h3>VPC sem NAT Gateway + Service Connect</h3>
           <p>
@@ -818,7 +875,7 @@
           </p>
         </div>
 
-        <div class="eng-card">
+        <div class="hex-card eng-card">
           <span class="eng-badge">Resiliência</span>
           <h3>Rate Limiting por rota no AWS WAF v2</h3>
           <p>
@@ -836,7 +893,7 @@
       </div>
 
       <div class="team-grid">
-        <div class="author-card">
+        <div class="hex-card author-card">
           <div>
             <h3>Janaína Ferreira Monteiro</h3>
             <div class="author-role">Cloud / AWS CDK · FinOps · Backend Java · Full-Stack</div>
@@ -850,7 +907,7 @@
           </div>
         </div>
 
-        <div class="author-card">
+        <div class="hex-card author-card">
           <div>
             <h3>Lucas Reis Amado</h3>
             <div class="author-role">Ciência de Dados · Motor de IA/Estatística · Frontend UX/UI</div>
@@ -868,7 +925,7 @@
   </main>
 
   <footer>
-    ProDrafts · Vitrine estática hospedada no Cloudflare Pages · Dados competitivos via Oracle's Elixir · Ambiente interativo retorna no início da temporada competitiva 2027.
+    ProDrafts · Vitrine estática hospedada na Cloudflare · Dados competitivos via Oracle's Elixir · Ambiente interativo retorna no início da temporada competitiva 2027.
   </footer>
 
   <!-- Lightbox Modal -->
