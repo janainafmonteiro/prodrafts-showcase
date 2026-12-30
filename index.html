@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProDrafts — Simulador de Draft Competitivo de LoL com IA</title>
+  <title>ProDrafts: Simulador de Draft Competitivo de LoL com IA</title>
   <meta name="description" content="Simulador de draft competitivo (MD1, MD3, MD5 e Fearless) de League of Legends com motor híbrido de Machine Learning e estatística sobre dados reais profissionais." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -753,7 +753,7 @@
   <div class="maintenance-bar">
     <div class="maintenance-pill">
       <span class="pulse-dot" aria-hidden="true"></span>
-      <span><strong>Pausa programada de pré-temporada</strong> — ambiente interativo retorna no <strong>início da temporada competitiva 2027</strong></span>
+      <span><strong>Pausa programada de pré-temporada:</strong> o ambiente interativo volta no <strong>início da temporada competitiva de 2027</strong></span>
     </div>
   </div>
 
@@ -811,7 +811,7 @@
       <div class="hero-preview" data-lightbox="./assets/02-draft-simulator.png">
         <img src="./assets/02-draft-simulator.png" alt="Simulador de Draft ProDrafts em ação com T1 vs Gen.G e sugestões da IA" />
         <div class="hero-preview-caption">
-          <span>Simulador ao vivo — T1 vs Gen.G (LCK MD5)</span>
+          <span>Simulador ao vivo: T1 vs Gen.G (LCK MD5)</span>
           <span>Clique para ampliar</span>
         </div>
       </div>
@@ -823,7 +823,7 @@
         <div class="section-kicker">Produto em Funcionamento</div>
         <h2>Capturas reais da plataforma</h2>
         <p class="section-sub">
-          Enquanto a infraestrutura AWS permanece em pausa programada de pré-temporada, confira abaixo telas reais da aplicação em execução com dados da temporada 2026.
+          A infraestrutura AWS está pausada durante a pré-temporada. Abaixo estão telas reais da aplicação rodando com dados da temporada 2026.
         </p>
       </div>
 
@@ -831,8 +831,8 @@
         <article class="hex-card shot-card" data-lightbox="./assets/01-home.png">
           <img src="./assets/01-home.png" alt="Página inicial do ProDrafts" loading="lazy" />
           <div class="shot-body">
-            <h3>1. Hub Inicial &amp; Resultados Recentes</h3>
-            <p>Ticker de séries competitivas, acesso rápido ao simulador, análises por liga e suporte multilíngue (PT-BR, EN e ES).</p>
+            <h3>1. Hub Inicial e Resultados Recentes</h3>
+            <p>Placar de séries recentes no topo, atalho direto para o simulador, filtros por liga e interface em PT-BR, EN e ES.</p>
           </div>
         </article>
 
@@ -840,15 +840,15 @@
           <img src="./assets/02-draft-simulator.png" alt="Simulador de Draft com Top 10 recomendações da IA" loading="lazy" />
           <div class="shot-body">
             <h3>2. Simulador de Draft com Motor Híbrido</h3>
-            <p>Recomendações Top 10 em tempo real detalhando notas de IA, histórico do time, sinergia aliada e força de counter.</p>
+            <p>Painel com o Top 10 recomendado pela IA em tempo real, quebrando a pontuação em IA, histórico do time, sinergia e counter.</p>
           </div>
         </article>
 
         <article class="hex-card shot-card" data-lightbox="./assets/03-team-analysis.png">
           <img src="./assets/03-team-analysis.png" alt="Análise de Time da T1 na LCK 2026" loading="lazy" />
           <div class="shot-body">
-            <h3>3. Análise de Time &amp; Prioridade P1</h3>
-            <p>Divisão First Pick vs. Last Pick, campeões em destaque com taxa de escolha/vitória, pool por jogador e exportação em PDF.</p>
+            <h3>3. Análise de Time e Prioridade P1</h3>
+            <p>Divisão entre First Pick e Last Pick, campeões mais escolhidos com winrate, pool por jogador e exportação em PDF.</p>
           </div>
         </article>
 
@@ -856,7 +856,7 @@
           <img src="./assets/04-head-to-head.png" alt="Confronto Direto T1 vs Gen.G" loading="lazy" />
           <div class="shot-body">
             <h3>4. Confronto Direto (Head-to-Head)</h3>
-            <p>Comparativo direto entre duas equipes: placar histórico, séries recentes, desempenho por lado do mapa e bans recorrentes.</p>
+            <p>Comparativo direto entre duas equipes, com placar histórico, séries recentes, taxa de vitória por lado e bans recorrentes.</p>
           </div>
         </article>
       </div>
@@ -865,22 +865,22 @@
     <!-- Python / Data Science & ML Engine -->
     <section id="motor-ia">
       <div class="section-header">
-        <div class="section-kicker">Ciência de Dados &amp; Machine Learning (Python)</div>
+        <div class="section-kicker">Ciência de Dados e Machine Learning (Python)</div>
         <h2>Motor Híbrido de Recomendações</h2>
         <p class="section-sub">
-          Desenvolvido em Python (FastAPI, Pandas, NumPy e scikit-learn), o motor combina aprendizado de máquina por contexto com análise estatística em tempo real sobre partidas profissionais.
+          Escrito em Python com FastAPI, Pandas, NumPy e scikit-learn, o motor junta aprendizado de máquina por contexto com estatísticas calculadas na hora sobre partidas profissionais.
         </p>
         <div class="ip-note">
-          <strong>Propriedade intelectual protegida:</strong> visão conceitual do motor, sem exposição de código-fonte, fórmulas ou pesos internos.
+          <strong>Propriedade intelectual protegida:</strong> visão conceitual do motor, sem código-fonte, fórmulas ou pesos internos.
         </div>
       </div>
 
       <div class="cards-grid">
         <div class="hex-card eng-card">
           <span class="eng-badge blue">Explainable AI · Score Híbrido</span>
-          <h3>ML + Estatística com transparência na UI</h3>
+          <h3>ML e estatística com notas abertas na tela</h3>
           <p>
-            Em vez de uma caixa-preta, um <code>RandomForestClassifier</code> treinado no contexto do draft é combinado com prioridade histórica do time, sinergia entre aliados, força de <em>counter</em> e ameaça de ban — com pesos que se adaptam a cada fase do draft.
+            Um <code>RandomForestClassifier</code> avalia o contexto do draft junto com prioridade histórica do time, sinergia entre aliados, força de <em>counter</em> e ameaça de ban. Os pesos mudam conforme a fase do draft avança.
           </p>
           <div class="score-tags">
             <span class="score-tag"><span>IA</span> Contexto ML</span>
@@ -894,23 +894,23 @@
           <span class="eng-badge blue">Temporalidade · Meta Vivo</span>
           <h3>Ponderação por recência de patch e liga</h3>
           <p>
-            Em esports, o meta muda rapidamente entre patches. O pipeline aplica decaimento temporal (<em>recency weighting</em>) para dar maior relevância a jogos recentes e pondera a competitividade das ligas monitoradas.
+            No competitivo de LoL, o meta muda a cada patch. O pipeline aplica decaimento temporal (<em>recency weighting</em>) para dar mais peso aos jogos recentes e considera a força das ligas monitoradas.
           </p>
         </div>
 
         <div class="hex-card eng-card">
           <span class="eng-badge blue">Domínio Competitivo</span>
-          <h3>DNA de Rota (Flex Picks) &amp; Modo Fearless</h3>
+          <h3>DNA de Rota (Flex Picks) e Modo Fearless</h3>
           <p>
-            Calcula a distribuição histórica real de cada campeão por posição (<em>DNA de rota</em>) para deduzir rotas em aberto e lidar com <em>flex picks</em>, além de controlar bloqueios acumulados em séries MD3/MD5 no formato <strong>Fearless Draft</strong>.
+            O motor calcula a distribuição histórica de cada campeão por posição (<em>DNA de rota</em>) para identificar rotas ainda abertas e lidar com <em>flex picks</em>. Ele também controla os bloqueios acumulados em séries MD3 e MD5 no modo <strong>Fearless Draft</strong>.
           </p>
         </div>
 
         <div class="hex-card eng-card">
           <span class="eng-badge blue">Performance · FastAPI</span>
-          <h3>Inferência stateless &amp; cache em memória</h3>
+          <h3>Inferência stateless com cache em memória</h3>
           <p>
-            Modelos pré-treinados e tabelas competitivas são carregados no <em>startup</em> em cache de memória, respondendo com baixa latência tanto às sugestões do simulador quanto às análises de times, confrontos diretos e scout de campeões.
+            Os modelos pré-treinados e as tabelas competitivas sobem para a memória uma única vez no <em>startup</em>. Isso mantém a resposta rápida tanto no simulador quanto nas páginas de análise de times, confrontos diretos e scout de campeões.
           </p>
         </div>
       </div>
@@ -919,10 +919,10 @@
     <!-- Cloud Architecture & FinOps (Unified) -->
     <section id="cloud">
       <div class="section-header">
-        <div class="section-kicker">Arquitetura em Nuvem &amp; FinOps (AWS + Java)</div>
+        <div class="section-kicker">Arquitetura em Nuvem e FinOps (AWS + Java)</div>
         <h2>Infraestrutura como Código e Eficiência de Custo</h2>
         <p class="section-sub">
-          Provisionada em <strong>AWS CDK</strong>, separando entrega estática na borda, orquestração de sessões em Java/Spring Boot e inferência em containers ECS Fargate com controle rígido de custos.
+          Provisionada em <strong>AWS CDK</strong>, separando entrega estática na borda, controle de sessões em Java/Spring Boot e inferência em containers ECS Fargate com foco em custo baixo.
         </p>
       </div>
 
@@ -931,13 +931,13 @@
           <div class="arch-node">
             <div class="arch-tag">Edge / DNS</div>
             <div class="arch-title">Cloudflare</div>
-            <div class="arch-detail">DNS, SSL/TLS e proteção de domínio</div>
+            <div class="arch-detail">DNS e SSL/TLS do domínio</div>
           </div>
           <div class="arch-arrow">→</div>
           <div class="arch-node">
             <div class="arch-tag">Segurança</div>
             <div class="arch-title">AWS WAF v2</div>
-            <div class="arch-detail">Rate limiting granular por custo de rota</div>
+            <div class="arch-detail">Rate limiting por custo de rota</div>
           </div>
           <div class="arch-arrow">→</div>
           <div class="arch-node">
@@ -978,7 +978,7 @@
           <span class="eng-badge">FinOps · Right-Sizing</span>
           <h3>Redução de 16 GB → 8 GB no motor Python</h3>
           <p>
-            Via profiling real em container (<code>docker stats</code>), identificamos que o baseline (~3,5 GB) vinha do carregamento das tabelas no startup e não do modelo (~65 MB). Ajustamos o cache e cortamos a alocação pela metade com folga segura.
+            Medindo a memória do container (<code>docker stats</code>), vimos que o consumo base (~3,5 GB) vinha do carregamento das tabelas no startup (o modelo em si ocupa cerca de 65 MB). Ajustamos o cache e cortamos a task pela metade com folga segura.
           </p>
           <div class="finops-bar">
             <span>Alocação Fargate: <strong>16 GB → 8 GB</strong></span>
@@ -988,25 +988,25 @@
 
         <div class="hex-card eng-card">
           <span class="eng-badge">Compute Strategy</span>
-          <h3>Fargate Spot (ML) + On-Demand (Java)</h3>
+          <h3>Fargate Spot no Python, On-Demand no Java</h3>
           <p>
-            O motor Python (stateless) roda em <strong>Fargate Spot</strong> (~70% mais barato) com auto scaling limitado por teto de tarefas; o backend Java fica em <strong>On-Demand</strong> para preservar sessões ativas de draft sem quedas.
+            Como o motor Python é stateless, ele roda em <strong>Fargate Spot</strong> (~70% mais barato) com auto scaling limitado por um teto de tarefas. O backend Java fica em <strong>On-Demand</strong> para não derrubar sessões ativas de draft.
           </p>
         </div>
 
         <div class="hex-card eng-card">
-          <span class="eng-badge">Rede &amp; Segurança</span>
-          <h3>VPC sem NAT Gateway + Service Connect</h3>
+          <span class="eng-badge">Rede e Segurança</span>
+          <h3>VPC sem NAT Gateway e com Service Connect</h3>
           <p>
-            Eliminamos o custo fixo de NAT Gateway (~US$ 32+/mês) e de um segundo ALB interno usando <strong>ECS Service Connect</strong>, Security Groups restritivos e validação por header customizado de origem entre CloudFront e ALB.
+            Cortamos cerca de US$ 32/mês de custo fixo de NAT Gateway e dispensamos um segundo ALB interno usando <strong>ECS Service Connect</strong>, Security Groups fechados e validação por header customizado entre CloudFront e ALB.
           </p>
         </div>
 
         <div class="hex-card eng-card">
-          <span class="eng-badge">Borda &amp; Resiliência</span>
+          <span class="eng-badge">Borda e Proteção</span>
           <h3>Rate Limiting por rota no AWS WAF v2</h3>
           <p>
-            Limites diferenciados por custo computacional de rota (proteção mais rígida em criação de sessões e chamadas de inferência), Swagger desabilitado em produção e retenção curta de logs no CloudWatch.
+            Aplicamos limites mais rígidos nas rotas que criam sessão ou acionam inferência de ML. Em produção, o Swagger fica desabilitado e os logs no CloudWatch têm retenção de 7 dias.
           </p>
         </div>
       </div>
@@ -1025,7 +1025,7 @@
             <h3>Janaína Ferreira Monteiro</h3>
             <div class="author-role">Cloud / AWS CDK · FinOps · Backend Java · Full-Stack</div>
             <p>
-              Responsável pela arquitetura em nuvem (AWS CDK, ECS Fargate/Spot, CloudFront, WAF, S3), case de redução de custos (FinOps), API orquestradora em Java/Spring Boot, estruturação do serviço FastAPI e rotas/telas no Frontend.
+              Estruturou a infraestrutura AWS em CDK e as otimizações de FinOps (ECS Fargate/Spot, CloudFront, WAF e S3), desenvolveu o backend orquestrador em Java/Spring Boot, organizou a API FastAPI e construiu rotas e telas no Frontend.
             </p>
           </div>
           <div class="author-links">
@@ -1039,7 +1039,7 @@
             <h3>Lucas Reis Amado</h3>
             <div class="author-role">Ciência de Dados · Motor de IA/Estatística · Frontend UX/UI</div>
             <p>
-              Responsável pela modelagem do motor de sugestões e estatística em Python (ponderação temporal de patches, meta de bans, histórico e confronto direto) e evolução visual, design system, responsividade mobile, i18n e módulo de jogadores no Frontend.
+              Modelou o motor de recomendações e estatística em Python (ponderação temporal de patches, meta de bans, histórico e confronto direto) e conduziu a evolução visual no Frontend, com design system, responsividade mobile, i18n e módulo de jogadores.
             </p>
           </div>
           <div class="author-links">
@@ -1052,7 +1052,7 @@
   </main>
 
   <footer>
-    ProDrafts · Vitrine estática hospedada na Cloudflare · Dados competitivos via Oracle's Elixir · Ambiente interativo retorna no início da temporada competitiva 2027.
+    ProDrafts · Vitrine estática hospedada na Cloudflare · Dados competitivos via Oracle's Elixir · O ambiente interativo volta no início da temporada competitiva de 2027.
   </footer>
 
   <!-- Lightbox Modal -->
