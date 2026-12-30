@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #010a13;
       --card: #0a1428;
       --line: #25304a;
@@ -149,6 +150,8 @@
       border-radius: 6px;
       font-weight: 600;
       font-size: 0.85rem;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
       display: inline-flex;
       align-items: center;
@@ -533,6 +536,26 @@
       padding: 24px 22px;
       overflow-x: auto;
       margin-bottom: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) #060f1d;
+    }
+
+    .arch-wrapper::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .arch-wrapper::-webkit-scrollbar-track {
+      background: #060f1d;
+      border-radius: 999px;
+    }
+
+    .arch-wrapper::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 999px;
+    }
+
+    .arch-wrapper::-webkit-scrollbar-thumb:hover {
+      background: var(--gd);
     }
 
     .arch-flow {
@@ -707,6 +730,21 @@
       }
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner {
+        padding: 11px 14px;
+        gap: 10px;
+      }
+      .brand {
+        font-size: 0.96rem;
+        letter-spacing: 0.12em;
+      }
+      header .btn-outline {
+        padding: 6px 11px;
+        font-size: 0.76rem;
       }
     }
   </style>
